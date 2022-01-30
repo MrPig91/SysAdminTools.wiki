@@ -7,7 +7,8 @@ Get-sysLocalGroup [[-ComputerName] <String[]>] [[-GroupName] <String[]>] [-Inclu
 ```
 ## DESCRIPTION
 This function uses Win32_Group and Win32_GroupUser to grab local groups and their members form local and remote computers.
-## PARAMETERS### -ComputerName &lt;String[]&gt;
+## PARAMETERS
+### -ComputerName &lt;String[]&gt;
 
 ```
 Required?                    false
@@ -15,7 +16,8 @@ Position?                    1
 Default value                $ENV:COMPUTERNAME
 Accept pipeline input?       true (ByValue, ByPropertyName)
 Accept wildcard characters?  false
-``` ### -GroupName &lt;String[]&gt;
+```
+ ### -GroupName &lt;String[]&gt;
 
 ```
 Required?                    false
@@ -23,7 +25,8 @@ Position?                    2
 Default value
 Accept pipeline input?       false
 Accept wildcard characters?  false
-``` ### -IncludeGroupsWithMembersOnly &lt;SwitchParameter&gt;
+```
+ ### -IncludeGroupsWithMembersOnly &lt;SwitchParameter&gt;
 
 ```
 Required?                    false
@@ -31,7 +34,8 @@ Position?                    named
 Default value                False
 Accept pipeline input?       false
 Accept wildcard characters?  false
-``` ### -Protocol &lt;String&gt;
+```
+ ### -Protocol &lt;String&gt;
 
 ```
 Required?                    false
@@ -39,15 +43,17 @@ Position?                    3
 Default value                WsMan
 Accept pipeline input?       false
 Accept wildcard characters?  false
-```## INPUTS
+```
+## INPUTS
 Inputs (if any)
 ## OUTPUTS
 [SysAdminTools.LocalGroupMember]
 ## NOTES
 GroupName has tab completetion, but it only grabs the local groups from the local computer and not remote ones, but generally they should be the same.
-## EXAMPLES### EXAMPLE 1
+## EXAMPLES
+### EXAMPLE 1
 ```powershell
-PS C:\>Get-sysLocalGroup -GroupName "Remote Desktop Users","RDS Remote Access Servers"
+PS C:\> Get-sysLocalGroup -GroupName "Remote Desktop Users","RDS Remote Access Servers"
 
 GroupName                 Member            ComputerName
 ---------                 ------            ------------
@@ -58,7 +64,7 @@ This examples grabs the group and members of 2 groups specified with the GroupNa
 ```
  ### EXAMPLE 2
 ```powershell
-PS C:\>Get-sysLocalGroup -IncludeGroupsWithMembersOnly
+PS C:\> Get-sysLocalGroup -IncludeGroupsWithMembersOnly
 
 GroupName                              Member
 ---------                              ------
@@ -75,7 +81,7 @@ This example grabs all groups from the local computer if they have any members a
 ```
  ### EXAMPLE 3
 ```powershell
-PS C:\>Get-sysLocalGroup -ComputerName $ENV:COMPUTERNAME,pancake-3 -Protocol Dcom -GroupName "Remote Desktop Users" -OutVariable groups
+PS C:\> Get-sysLocalGroup -ComputerName $ENV:COMPUTERNAME,pancake-3 -Protocol Dcom -GroupName "Remote Desktop Users" -OutVariable groups
 
 GroupName            Member            ComputerName
 ---------            ------            ------------

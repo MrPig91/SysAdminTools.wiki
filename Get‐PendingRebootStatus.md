@@ -7,7 +7,8 @@ Get-PendingRebootStatus [[-Computername] <String[]>] [<CommonParameters>]
 ```
 ## DESCRIPTION
 This function searches the Windows registry for any operations that require a system reboot, most importantly a Windows update.
-## PARAMETERS### -Computername &lt;String[]&gt;
+## PARAMETERS
+### -Computername &lt;String[]&gt;
 
 ```
 Required?                    false
@@ -15,15 +16,17 @@ Position?                    1
 Default value                $env:COMPUTERNAME
 Accept pipeline input?       true (ByValue, ByPropertyName)
 Accept wildcard characters?  false
-```## INPUTS
+```
+## INPUTS
 [string[]] ComputerName
 ## OUTPUTS
 PSCustomObject
 ## NOTES
 Uses CimClass StdRegProv to grab registry information.
-## EXAMPLES### EXAMPLE 1
+## EXAMPLES
+### EXAMPLE 1
 ```powershell
-PS C:\>Get-PendingRebootStatus
+PS C:\> Get-PendingRebootStatus
 
 ComputerName    PendingReboot PendingRebootReasons
 ------------    ------------- --------------------

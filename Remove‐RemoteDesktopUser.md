@@ -7,7 +7,8 @@ Remove-RemoteDesktopUser [-ComputerName] <String> [-SamAccountName] <String> [[-
 ```
 ## DESCRIPTION
 This function will remove a user from the "Remote Desktop Users" group from a remote machine.
-## PARAMETERS### -ComputerName &lt;String&gt;
+## PARAMETERS
+### -ComputerName &lt;String&gt;
 
 ```
 Required?                    true
@@ -15,7 +16,8 @@ Position?                    1
 Default value
 Accept pipeline input?       false
 Accept wildcard characters?  false
-``` ### -SamAccountName &lt;String&gt;
+```
+ ### -SamAccountName &lt;String&gt;
 
 ```
 Required?                    true
@@ -23,7 +25,8 @@ Position?                    2
 Default value
 Accept pipeline input?       false
 Accept wildcard characters?  false
-``` ### -Domain &lt;String&gt;
+```
+ ### -Domain &lt;String&gt;
 
 ```
 Required?                    false
@@ -31,7 +34,8 @@ Position?                    3
 Default value                $ENV:USERDOMAIN
 Accept pipeline input?       false
 Accept wildcard characters?  false
-``` ### -Protocol &lt;String&gt;
+```
+ ### -Protocol &lt;String&gt;
 
 ```
 Required?                    false
@@ -39,15 +43,17 @@ Position?                    4
 Default value
 Accept pipeline input?       false
 Accept wildcard characters?  false
-```## INPUTS
+```
+## INPUTS
 [String]
 ## OUTPUTS
 [PSCustomObject]
 ## NOTES
 Requires Admin.
-## EXAMPLES### EXAMPLE 1
+## EXAMPLES
+### EXAMPLE 1
 ```powershell
-PS C:\>Remove-RemoteDesktopUser -ComputerName mrpig -SamAccountName mrpig
+PS C:\> Remove-RemoteDesktopUser -ComputerName mrpig -SamAccountName mrpig
 
 ComputerName   SamAccountName   UserRemoved
 ------------   --------------   -----------
@@ -57,7 +63,7 @@ In this example the user account mrpig is removed from the "Remote Desktop Users
 ```
  ### EXAMPLE 2
 ```powershell
-PS C:\>Get-sysLocalGroupMember -ComputerName pancake-3 -GroupName "Remote Desktop Users" -Protocol Dcom
+PS C:\> Get-sysLocalGroupMember -ComputerName pancake-3 -GroupName "Remote Desktop Users" -Protocol Dcom
 
 GroupName            Member         ComputerName
 ---------            ------         ------------

@@ -7,7 +7,8 @@ Get-BatteryStatus [[-ComputerName] <String[]>] [<CommonParameters>]
 ```
 ## DESCRIPTION
 This functions get the current state of both internal and external (UPS) batteries. Including their charging state, charge remaining, estimated run time, etc.
-## PARAMETERS### -ComputerName &lt;String[]&gt;
+## PARAMETERS
+### -ComputerName &lt;String[]&gt;
 
 ```
 Required?                    false
@@ -15,16 +16,18 @@ Position?                    1
 Default value                $ENV:COMPUTERNAME
 Accept pipeline input?       true (ByValue, ByPropertyName)
 Accept wildcard characters?  false
-```## INPUTS
+```
+## INPUTS
 System.String
     -ComputerName
 ## OUTPUTS
 SysAdminTools.BatteryStatus
 ## NOTES
 This function uses WsMan by default and Dcom protocol if that fails.
-## EXAMPLES### EXAMPLE 1
+## EXAMPLES
+### EXAMPLE 1
 ```powershell
-PS C:\>Get-BatteryStatus
+PS C:\> Get-BatteryStatus
 
 ComputerName    Name    Charge (%)                  Run Time Battery Status  Status
 ------------    ----    ----------                  -------- --------------  ------

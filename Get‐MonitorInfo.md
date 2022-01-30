@@ -8,7 +8,8 @@ Get-MonitorInfo [[-ComputerName] <String[]>] [[-Protocol] <Object>] [<CommonPara
 ## DESCRIPTION
 This functions grabs the serial number, monitor name, and year of manufacture of all monitors
 connected to a computer.
-## PARAMETERS### -ComputerName &lt;String[]&gt;
+## PARAMETERS
+### -ComputerName &lt;String[]&gt;
 Use this paramter to specify the computer(s) you want to run the command aganist using its name or IPAddress.
 ```
 Required?                    false
@@ -16,7 +17,8 @@ Position?                    1
 Default value                $Env:COMPUTERNAME
 Accept pipeline input?       true (ByValue, ByPropertyName)
 Accept wildcard characters?  false
-``` ### -Protocol &lt;Object&gt;
+```
+ ### -Protocol &lt;Object&gt;
 
 ```
 Required?                    false
@@ -24,15 +26,17 @@ Position?                    2
 Default value                Wsman
 Accept pipeline input?       false
 Accept wildcard characters?  false
-```## INPUTS
+```
+## INPUTS
 None
 ## OUTPUTS
 PsCustomObject
 ## NOTES
 Does not grab built-in monitor info.
-## EXAMPLES### EXAMPLE 1
+## EXAMPLES
+### EXAMPLE 1
 ```powershell
-PS C:\>Get-MonitorInfo
+PS C:\> Get-MonitorInfo
 
 ComputerName    MonitorName  SerialNumber YearOfManufacture
 ------------    -----------  ------------ -----------------
@@ -43,7 +47,7 @@ This example grabs the monitors connected to the local computer.
 ```
  ### EXAMPLE 2
 ```powershell
-PS C:\>Get-ComputerMonitor Client01v,Client02v
+PS C:\> Get-ComputerMonitor Client01v,Client02v
 
 ComputerName    MonitorName SerialNumber YearOfManufacture
 ------------    ----------- ------------ -----------------

@@ -9,7 +9,8 @@ Set-PowerSetting [-PlanName] <String> [-SettingName] <String> [-SettingType] <St
 This function sets a power settings for local or remote computer(s) to a new value, it always activates the power plan to ensure this setting takes effect.
 All settings values are Index Values that map to human readable values or an integer value that indicate seconds, charge, etc.
 In order to best know what values are availabe for a specific setting I strongly recommend using CTRL+Space to see all possible Index values and their human readable names.
-## PARAMETERS### -PlanName &lt;String&gt;
+## PARAMETERS
+### -PlanName &lt;String&gt;
 This parameter specifies the plan name of the plan you want to set a power settings for, use tab completion or pipe a power setting object for ease of use.
 ```
 Required?                    true
@@ -17,7 +18,8 @@ Position?                    1
 Default value
 Accept pipeline input?       true (ByPropertyName)
 Accept wildcard characters?  false
-``` ### -SettingName &lt;String&gt;
+```
+ ### -SettingName &lt;String&gt;
 This parameter specifies the name of the power setting you want to set, tab completion is available.
 ```
 Required?                    true
@@ -25,7 +27,8 @@ Position?                    2
 Default value
 Accept pipeline input?       true (ByPropertyName)
 Accept wildcard characters?  false
-``` ### -SettingType &lt;String&gt;
+```
+ ### -SettingType &lt;String&gt;
 This parameter specifies the power type for the setting, options include DC (on battery) or AC (wall power) power.
 ```
 Required?                    true
@@ -33,7 +36,8 @@ Position?                    3
 Default value
 Accept pipeline input?       true (ByPropertyName)
 Accept wildcard characters?  false
-``` ### -IndexValue &lt;Object&gt;
+```
+ ### -IndexValue &lt;Object&gt;
 This is the value you want to set the power setting to. I highly recommend using CTRL+Space to see all availabe options and to see friendly names for index values.
 ```
 Required?                    false
@@ -41,7 +45,8 @@ Position?                    4
 Default value
 Accept pipeline input?       false
 Accept wildcard characters?  false
-``` ### -ComputerName &lt;String&gt;
+```
+ ### -ComputerName &lt;String&gt;
 This parameter specifies the ComputerName for the computer you want to set power setting for. Default value is $ENV:COMPUTERNAME.
 ```
 Required?                    false
@@ -49,15 +54,17 @@ Position?                    5
 Default value                $env:COMPUTERNAME
 Accept pipeline input?       true (ByPropertyName)
 Accept wildcard characters?  false
-```## INPUTS
+```
+## INPUTS
 Inputs (if any)
 ## OUTPUTS
 None
 ## NOTES
 Requires Admin
-## EXAMPLES### EXAMPLE 1
+## EXAMPLES
+### EXAMPLE 1
 ```powershell
-PS C:\>Get-PowerSetting -ComputerName TEST-LAPTOP02-L -ActivePlanOnly -SettingType AC -SettingName "Console lock display off timeout"
+PS C:\> Get-PowerSetting -ComputerName TEST-LAPTOP02-L -ActivePlanOnly -SettingType AC -SettingName "Console lock display off timeout"
 
 Plan Name: Balanced
 
@@ -85,8 +92,8 @@ If the user is just getting up to for a minutes it can frustrating to come back 
 ```
  ### EXAMPLE 2
 ```powershell
-PS C:\>Set-PowerSetting -SettingName "Lid close action" -SettingType AC -IndexValue 0 -PlanName "HP Optimized (recommended)"
-
+PS C:\> Set-PowerSetting -SettingName "Lid close action" -SettingType AC -IndexValue 0 -PlanName "HP Optimized (recommended)"
+PS C:\> Get-PowerSetting -SettingName "Lid close action" -SettingType AC -PlanName "HP Optimized (recommended)"
 
 Plan Name: HP Optimized (recommended)
 

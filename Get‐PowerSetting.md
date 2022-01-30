@@ -8,7 +8,8 @@ Get-PowerSetting [[-ComputerName] <String[]>] [[-PlanName] <String>] [-ActivePla
 ## DESCRIPTION
 This function gets power setting for local or remote computer(s).
 You can filter the results using the parameters SettingName, PlanName, ActivePlanOnly, and SettingType.
-## PARAMETERS### -ComputerName &lt;String[]&gt;
+## PARAMETERS
+### -ComputerName &lt;String[]&gt;
 This parameter specifies the ComputerName for the computer you want to get power setting from. Default value is $ENV:COMPUTERNAME.
 ```
 Required?                    false
@@ -16,7 +17,8 @@ Position?                    1
 Default value                $env:COMPUTERNAME
 Accept pipeline input?       true (ByValue, ByPropertyName)
 Accept wildcard characters?  false
-``` ### -PlanName &lt;String&gt;
+```
+ ### -PlanName &lt;String&gt;
 This parameter specifies the plan name of the plan you want to get power settings for. Common plan names include "HP Optmized" and "Balanced".
 The function will grab all settings for all plans if no plan name is give. User inputted wildcards are not permitted, but the value provided will have wildcards on both sides added to it.
 ```
@@ -25,7 +27,8 @@ Position?                    2
 Default value
 Accept pipeline input?       false
 Accept wildcard characters?  false
-``` ### -ActivePlanOnly &lt;SwitchParameter&gt;
+```
+ ### -ActivePlanOnly &lt;SwitchParameter&gt;
 
 ```
 Required?                    false
@@ -33,7 +36,8 @@ Position?                    named
 Default value                False
 Accept pipeline input?       false
 Accept wildcard characters?  false
-``` ### -SettingName &lt;String&gt;
+```
+ ### -SettingName &lt;String&gt;
 This parameter specifies the name of the power setting you want to grab. Wildcards are accepted. By default, all settings are returned.
 ```
 Required?                    false
@@ -41,7 +45,8 @@ Position?                    3
 Default value
 Accept pipeline input?       false
 Accept wildcard characters?  false
-``` ### -SettingType &lt;String&gt;
+```
+ ### -SettingType &lt;String&gt;
 This parameter specifies the power type for the setting, options include DC (on battery) or AC (wall power) power.
 ```
 Required?                    false
@@ -49,7 +54,8 @@ Position?                    4
 Default value
 Accept pipeline input?       false
 Accept wildcard characters?  false
-```## INPUTS
+```
+## INPUTS
 [string]
     ComputerName
 ## OUTPUTS
@@ -58,9 +64,10 @@ Accept wildcard characters?  false
 The default grouping of the output is by plan name. All parameters have built-in tab completion, besides ComputerName.
 The following website was a big help in creating this function.
 https://www.dhb-scripting.com/Forums/posts/t44-Line-Up-Your-Windows-Power-and-Sleep-Settings-with-PowerShell-and-WMI
-## EXAMPLES### EXAMPLE 1
+## EXAMPLES
+### EXAMPLE 1
 ```powershell
-PS C:\>Get-PowerSetting -ActivePlanOnly -SettingName *timeout* -SettingType AC
+PS C:\> Get-PowerSetting -ActivePlanOnly -SettingName *timeout* -SettingType AC
 
 Plan Name: HP Optimized (recommended)
 
@@ -79,7 +86,7 @@ In this example we get all power settings that are on the Active power plan that
 ```
  ### EXAMPLE 2
 ```powershell
-PS C:\>Get-PowerSetting -ComputerName TEST-LAPTOP02-L,TEST-MACHINE1-D -ActivePlanOnly -SettingType AC -SettingName "Console lock display off timeout"
+PS C:\> Get-PowerSetting -ComputerName TEST-LAPTOP02-L,TEST-MACHINE1-D -ActivePlanOnly -SettingType AC -SettingName "Console lock display off timeout"
 
 Plan Name: Balanced
 
@@ -100,7 +107,7 @@ This setting controls how fast the ocmputer goest to sleep after a user locks th
 ```
  ### EXAMPLE 3
 ```powershell
-PS C:\>Get-PowerSetting -ComputerName TEST-LAPTOP02-L -ActivePlanOnly -SettingType AC -SettingName "Console lock display off timeout"
+PS C:\> Get-PowerSetting -ComputerName TEST-LAPTOP02-L -ActivePlanOnly -SettingType AC -SettingName "Console lock display off timeout"
 
 Plan Name: Balanced
 

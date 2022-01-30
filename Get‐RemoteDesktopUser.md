@@ -13,7 +13,8 @@ Get-RemoteDesktopUser [[-ComputerName] <string[]>] [[-UserName] <string[]>] [<Co
 ```
 ## DESCRIPTION
 
-## PARAMETERS### -ComputerName &lt;string[]&gt;
+## PARAMETERS
+### -ComputerName &lt;string[]&gt;
 
 ```
 Accept pipeline input?       true (ByValue, ByPropertyName)
@@ -21,7 +22,8 @@ Parameter set name           (All)
 Aliases                      None
 Dynamic?                     false
 Accept wildcard characters?  false
-``` ### -UserName &lt;string[]&gt;
+```
+ ### -UserName &lt;string[]&gt;
 
 ```
 Accept pipeline input?       true (ByPropertyName)
@@ -29,7 +31,8 @@ Parameter set name           (All)
 Aliases                      None
 Dynamic?                     false
 Accept wildcard characters?  false
-```## INPUTS
+```
+## INPUTS
 System.String[]
 
 ## OUTPUTS
@@ -37,3 +40,4 @@ System.Object
 ## NOTES
 
 ## EXAMPLES
+

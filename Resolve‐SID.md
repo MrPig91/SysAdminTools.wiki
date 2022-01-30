@@ -13,7 +13,8 @@ Resolve-SID [-SID] <string> [[-ComputerName] <string>] [<CommonParameters>]
 ```
 ## DESCRIPTION
 
-## PARAMETERS### -ComputerName &lt;string&gt;
+## PARAMETERS
+### -ComputerName &lt;string&gt;
 
 ```
 Accept pipeline input?       true (ByValue, ByPropertyName)
@@ -21,7 +22,8 @@ Parameter set name           (All)
 Aliases                      None
 Dynamic?                     false
 Accept wildcard characters?  false
-``` ### -SID &lt;string&gt;
+```
+ ### -SID &lt;string&gt;
 
 ```
 Accept pipeline input?       false
@@ -29,7 +31,8 @@ Parameter set name           (All)
 Aliases                      None
 Dynamic?                     false
 Accept wildcard characters?  false
-```## INPUTS
+```
+## INPUTS
 System.String
 
 ## OUTPUTS
@@ -37,3 +40,4 @@ System.Object
 ## NOTES
 
 ## EXAMPLES
+
