@@ -1,43 +1,38 @@
 # Get-RemoteDesktopUser
 ## SYNOPSIS
-
-Get-RemoteDesktopUser [[-ComputerName] <string[]>] [[-UserName] <string[]>] [<CommonParameters>]
-
+Get the members of the "Remote Desktop Users" group.
 ## SYNTAX
 ```powershell
-[32;1msyntaxItem[0m
-
-[32;1m----------[0m
-
-{@{name=Get-RemoteDesktopUser; CommonParameters=True; parameter=System.Object[]}}
+Get-RemoteDesktopUser [[-ComputerName] <String>] [<CommonParameters>]
 ```
 ## DESCRIPTION
-
+Get the members of the "Remote Desktop Users" group.
 ## PARAMETERS
-### -ComputerName &lt;string[]&gt;
-
+### -ComputerName &lt;String&gt;
+This parameter specifies the name of the computer that want to get the members of the group "Remote Desktop User" for. Default value is the local computer.
 ```
+Required?                    false
+Position?                    1
+Default value                $env:COMPUTERNAME
 Accept pipeline input?       true (ByValue, ByPropertyName)
-Parameter set name           (All)
-Aliases                      None
-Dynamic?                     false
-Accept wildcard characters?  false
-```
- ### -UserName &lt;string[]&gt;
-
-```
-Accept pipeline input?       true (ByPropertyName)
-Parameter set name           (All)
-Aliases                      None
-Dynamic?                     false
 Accept wildcard characters?  false
 ```
 ## INPUTS
-System.String[]
-
+string
+    ComputerName
 ## OUTPUTS
-System.Object
+Output (if any)
 ## NOTES
-
+General notes
 ## EXAMPLES
+### EXAMPLE 1
+```powershell
+PS C:\> Get-RemoteDesktopUser
+
+Name  Domain    MemberType
+----  ------    ----------
+mrpig WIN-TEST2 UserAccount
+
+This example grabs all remote desktop users for the local computer.
+```
 

@@ -63,7 +63,7 @@ In this example the user account mrpig is removed from the "Remote Desktop Users
 ```
  ### EXAMPLE 2
 ```powershell
-PS C:\> Get-sysLocalGroupMember -ComputerName pancake-3 -GroupName "Remote Desktop Users" -Protocol Dcom
+PS C:\> Get-sysLocalGroup -ComputerName pancake-3 -GroupName "Remote Desktop Users" -Protocol Dcom
 
 GroupName            Member         ComputerName
 ---------            ------         ------------
